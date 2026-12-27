@@ -1,66 +1,46 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>中文 ⇄ 客語翻譯</title>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客語辭典 · 中文 ⇄ 客語</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,"Microsoft JhengHei",sans-serif;background:#f6f3ec;color:#2b2b2b;padding:24px 16px}
-.wrap{max-width:860px;margin:0 auto}
-h1{text-align:center;font-size:28px}
-.sub{text-align:center;color:#777;margin:6px 0 20px;font-size:14px}
-.bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px}
-.lang{font-size:18px;font-weight:700;min-width:90px;text-align:center}
-#swap{width:44px;height:44px;border-radius:50%;border:none;background:#2e7d5b;color:#fff;font-size:20px;cursor:pointer}
-.panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+body{font-family:"Noto Serif TC","Songti TC",serif;background:#efe6d5;color:#2f2418;padding:28px 16px;background-image:radial-gradient(#d8c9a8 1px,transparent 1px);background-size:22px 22px}
+.book{max-width:880px;margin:0 auto;background:#fdf8ec;border:1px solid #c9b48a;box-shadow:0 10px 40px rgba(80,60,20,.18),inset 0 0 0 6px #fdf8ec,inset 0 0 0 7px #d9c69c;padding:36px 34px 28px}
+@media(max-width:640px){.book{padding:24px 18px}}
+.top{text-align:center;border-bottom:3px double #8a6d3b;padding-bottom:18px;margin-bottom:20px}
+.kicker{letter-spacing:.5em;font-size:12px;color:#8a6d3b}
+h1{font-size:40px;letter-spacing:.18em;margin:8px 0 4px}
+.sub{color:#7a6748;font-size:14px;letter-spacing:.12em}
+.bar{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0}
+.lang{font-size:20px;font-weight:700;letter-spacing:.2em;min-width:110px;text-align:center}
+#swap{width:46px;height:46px;border-radius:50%;border:1px solid #8a6d3b;background:#8a6d3b;color:#fdf8ec;font-size:20px;cursor:pointer}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #c9b48a}
 @media(max-width:640px){.panels{grid-template-columns:1fr}}
-.panel{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-label{font-size:13px;color:#888;display:block;margin-bottom:8px}
-textarea{width:100%;min-height:140px;border:none;resize:vertical;font-size:20px;line-height:1.6;outline:none;font-family:inherit}
-.result{min-height:140px;font-size:20px;line-height:1.6;white-space:pre-wrap}
-.pinyin{margin-top:12px;padding-top:12px;border-top:1px dashed #ddd;color:#2e7d5b;font-size:16px;line-height:1.7}
+.panel{padding:18px;background:#fffdf4}
+.panel:first-child{border-right:1px solid #e3d5b3}
+label{font-size:12px;letter-spacing:.3em;color:#8a6d3b;display:block;margin-bottom:10px}
+textarea{width:100%;min-height:150px;border:none;background:transparent;resize:vertical;font-size:22px;line-height:1.7;outline:none;font-family:inherit;color:#2f2418}
+.result{min-height:150px;font-size:24px;line-height:1.7;white-space:pre-wrap}
+.pinyin{margin-top:12px;padding-top:12px;border-top:1px dashed #c9b48a;color:#6b5426;font-size:16px;line-height:1.8;font-family:Georgia,serif}
 .pinyin:empty{display:none}
-.placeholder{color:#bbb}
-.actions{display:flex;gap:8px;margin-top:12px}
-.actions button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
-.chip{display:inline-block;margin:6px 4px 0;padding:6px 12px;background:#fff;border:1px solid #e2ddd2;border-radius:999px;cursor:pointer}
-.examples{margin-top:20px;text-align:center}
-footer{text-align:center;color:#aaa;font-size:12px;margin-top:28px;line-height:1.8}
-</style>
-</head>
-<body>
-<div class="wrap">
-<h1>中文 ⇄ 客語翻譯</h1>
-<p class="sub">四縣腔 · 客語字 + 拼音 · 詞庫：教育部臺灣客家語常用詞辭典</p>
-<div class="bar">
-<div class="lang" id="fromLabel">中文</div>
-<button id="swap">⇄</button>
-<div class="lang" id="toLabel">客語</div>
-</div>
+.placeholder{color:#c2b190;font-size:18px}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions button{border:1px solid #c9b48a;background:transparent;border-radius:2px;padding:6px 14px;cursor:pointer;font-family:inherit;letter-spacing:.1em}
+.actions button:hover{background:#f3e9d2}
+.examples{margin-top:20px;text-align:center;color:#8a6d3b;font-size:13px;letter-spacing:.2em}
+.chip{display:inline-block;margin:8px 4px 0;padding:5px 12px;border:1px solid #d9c69c;background:#fffdf4;cursor:pointer;letter-spacing:0;font-size:15px}
+.chip:hover{background:#8a6d3b;color:#fdf8ec}
+footer{text-align:center;color:#a08a5f;font-size:12px;margin-top:24px;letter-spacing:.15em;line-height:1.9}
+</style></head><body>
+<div class="book">
+<div class="top"><div class="kicker">四 縣 腔</div><h1>客語辭典</h1><p class="sub">中文 ⇄ 客語 · 字與拼音</p></div>
+<div class="bar"><div class="lang" id="fromLabel">中文</div><button id="swap">⇄</button><div class="lang" id="toLabel">客語</div></div>
 <div class="panels">
-<div class="panel">
-<label id="inputLabel">輸入中文</label>
-<textarea id="input" placeholder="在這裡輸入…"></textarea>
-<div class="actions"><button id="clearBtn">清除</button></div>
+<div class="panel"><label id="inputLabel">輸入中文</label><textarea id="input" placeholder="在此輸入…"></textarea><div class="actions"><button id="clearBtn">清除</button></div></div>
+<div class="panel"><label id="outputLabel">客語翻譯</label><div class="result" id="output"><span class="placeholder">譯文將在此呈現</span></div><div class="pinyin" id="pinyin"></div><div class="actions"><button id="copyBtn">複製譯文</button><button id="copyPinyinBtn">複製拼音</button></div></div>
 </div>
-<div class="panel">
-<label id="outputLabel">客語翻譯</label>
-<div class="result" id="output"><span class="placeholder">翻譯會出現在這裡</span></div>
-<div class="pinyin" id="pinyin"></div>
-<div class="actions">
-<button id="copyBtn">複製翻譯</button>
-<button id="copyPinyinBtn">複製拼音</button>
-</div>
-</div>
-</div>
-<div class="examples">
-<span>試試看：</span><br>
-<span class="chip">你好</span><span class="chip">謝謝</span>
-<span class="chip">吃飯</span><span class="chip">朋友</span>
-<span class="chip">今天</span><span class="chip">晚安</span>
-</div>
-<footer>詞庫約 9,488 詞，未收錄的詞保留原文。</footer>
+<div class="examples">例 詞<br><span class="chip">你好</span><span class="chip">謝謝</span><span class="chip">吃飯</span><span class="chip">朋友</span><span class="chip">今天</span><span class="chip">晚安</span></div>
+<footer>詞庫：教育部臺灣客家語常用詞辭典 · 約 9,488 詞<br>未收錄之詞保留原文</footer>
 </div>
 <script>
 // 教育部臺灣客家語常用詞辭典 四縣腔
@@ -68,64 +48,19 @@ const DICT = [["築堤", "作䃗", "zogˋ bogˋ"], ["走進去", "行入去", "h
 
 </script>
 <script>
-const EXTRA=[
-["你好嗎","你好無","ngiˇ hoˋ moˇ"],["謝謝你","承蒙你","siinˇ mungˇ ngiˇ"],
-["吃飯了嗎","食飽吂","siid bauˋ mangˇ"],["我喜歡你","𠊎中意你","ngaiˇ zung i ngiˇ"],
-["晚安","好睡","hoˋ soi"],["謝謝","承蒙","siinˇ mungˇ"],
-["我","𠊎","ngaiˇ"],["你","你","ngiˇ"],["他","佢","giˇ"]
-];
+const EXTRA=[["你好嗎","你好無","ngiˇ hoˋ moˇ"],["謝謝你","承蒙你","siinˇ mungˇ ngiˇ"],["吃飯了嗎","食飽吂","siid bauˋ mangˇ"],["我喜歡你","𠊎中意你","ngaiˇ zung i ngiˇ"],["晚安","好睡","hoˋ soi"],["謝謝","承蒙","siinˇ mungˇ"],["我","𠊎","ngaiˇ"],["你","你","ngiˇ"],["他","佢","giˇ"]];
 const ALL=[...EXTRA,...DICT];
 const SORTED=[...ALL].sort((a,b)=>b[0].length-a[0].length);
 const SORTED_REV=[...ALL].sort((a,b)=>b[1].length-a[1].length);
 let direction="zh2hak";
-const input=document.getElementById("input");
-const output=document.getElementById("output");
-const pinyin=document.getElementById("pinyin");
-function translate(text){
-  if(!text.trim())return{text:"",pinyin:""};
-  let result="",pin="",i=0;
-  const list=direction==="zh2hak"?SORTED:SORTED_REV;
-  const fromIdx=direction==="zh2hak"?0:1;
-  const toIdx=direction==="zh2hak"?1:0;
-  while(i<text.length){
-    let matched=null;
-    for(const e of list){if(text.startsWith(e[fromIdx],i)){matched=e;break;}}
-    if(matched){result+=matched[toIdx];pin+=matched[2]+" ";i+=matched[fromIdx].length;}
-    else{result+=text[i];if(!/\s/.test(text[i]))pin+=text[i]+" ";i++;}
-  }
-  return{text:result,pinyin:pin.trim()};
-}
-function render(){
-  const r=translate(input.value);
-  if(r.text){output.textContent=r.text;pinyin.textContent=r.pinyin?"拼音："+r.pinyin:"";}
-  else{output.innerHTML='<span class="placeholder">翻譯會出現在這裡</span>';pinyin.textContent="";}
-}
-document.getElementById("swap").addEventListener("click",()=>{
-  direction=direction==="zh2hak"?"hak2zh":"zh2hak";
-  const z=direction==="zh2hak";
-  document.getElementById("fromLabel").textContent=z?"中文":"客語";
-  document.getElementById("toLabel").textContent=z?"客語":"中文";
-  document.getElementById("inputLabel").textContent=z?"輸入中文":"輸入客語";
-  document.getElementById("outputLabel").textContent=z?"客語翻譯":"中文翻譯";
-  const cur=output.textContent;
-  if(cur&&!output.querySelector(".placeholder"))input.value=cur;
-  render();
-});
+const input=document.getElementById("input"),output=document.getElementById("output"),pinyin=document.getElementById("pinyin");
+function translate(text){if(!text.trim())return{text:"",pinyin:""};let result="",pin="",i=0;const list=direction==="zh2hak"?SORTED:SORTED_REV;const f=direction==="zh2hak"?0:1;const t=direction==="zh2hak"?1:0;while(i<text.length){let m=null;for(const e of list){if(text.startsWith(e[f],i)){m=e;break;}}if(m){result+=m[t];pin+=m[2]+" ";i+=m[f].length;}else{result+=text[i];if(!/\s/.test(text[i]))pin+=text[i]+" ";i++;}}return{text:result,pinyin:pin.trim()};}
+function render(){const r=translate(input.value);if(r.text){output.textContent=r.text;pinyin.textContent=r.pinyin?"拼音："+r.pinyin:"";}else{output.innerHTML='<span class="placeholder">譯文將在此呈現</span>';pinyin.textContent="";}}
+document.getElementById("swap").onclick=()=>{direction=direction==="zh2hak"?"hak2zh":"zh2hak";const z=direction==="zh2hak";fromLabel.textContent=z?"中文":"客語";toLabel.textContent=z?"客語":"中文";inputLabel.textContent=z?"輸入中文":"輸入客語";outputLabel.textContent=z?"客語翻譯":"中文翻譯";const cur=output.textContent;if(cur&&!output.querySelector(".placeholder"))input.value=cur;render();};
 input.addEventListener("input",render);
-document.getElementById("clearBtn").onclick=()=>{input.value="";render();};
-function copyText(t,btn){
-  if(!t||output.querySelector(".placeholder"))return;
-  navigator.clipboard.writeText(t).then(()=>{
-    const old=btn.textContent;btn.textContent="已複製";
-    setTimeout(()=>btn.textContent=old,1200);
-  });
-}
-document.getElementById("copyBtn").onclick=e=>copyText(output.textContent,e.target);
-document.getElementById("copyPinyinBtn").onclick=e=>copyText(pinyin.textContent.replace("拼音：",""),e.target);
-document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
-  if(direction!=="zh2hak")document.getElementById("swap").click();
-  input.value=c.textContent;render();
-});
-</script>
-</body>
-</html>
+clearBtn.onclick=()=>{input.value="";render();};
+function copyText(t,btn){if(!t||output.querySelector(".placeholder"))return;navigator.clipboard.writeText(t).then(()=>{const o=btn.textContent;btn.textContent="已複製";setTimeout(()=>btn.textContent=o,1200);});}
+copyBtn.onclick=e=>copyText(output.textContent,e.target);
+copyPinyinBtn.onclick=e=>copyText(pinyin.textContent.replace("拼音：",""),e.target);
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(direction!=="zh2hak")swap.click();input.value=c.textContent;render();});
+</script></body></html>
